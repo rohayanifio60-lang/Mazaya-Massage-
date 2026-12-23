@@ -1,0 +1,6 @@
+{
+  "name": "Mazaya Massage",
+  "description": "Layanan pijat panggilan 24 jam di Jakarta dengan bebas pilih foto terapis dan gratis transportasi ke Jakarta Pusat, Selatan, Utara, dan Timur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
