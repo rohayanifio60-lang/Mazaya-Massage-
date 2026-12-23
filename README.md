@@ -61,8 +61,12 @@ npm run preview
 ## Struktur Proyek
 
 ```text
-├── .github/workflows/ci.yml   # GitHub Actions (lint, test, & build otomatis)
-├── public/favicon.svg         # Favicon monogram MZY
+├── .github/workflows/
+│   ├── ci.yml                 # GitHub Actions (lint, test, & build otomatis)
+│   └── deploy.yml             # Deploy otomatis hasil build dist/ ke GitHub Pages
+├── public/
+│   ├── .nojekyll              # Nonaktifkan Jekyll di GitHub Pages
+│   └── favicon.svg            # Favicon monogram MZY
 ├── src/
 │   ├── assets/images/         # Aset fotografi lokal
 │   ├── components/            # Header, Hero, Services, Areas, Articles, FAQ, Booking, Footer, Logo, FloatingControls
@@ -81,7 +85,7 @@ npm run preview
 └── vite.config.ts
 ```
 
-## Upload & CI/CD di GitHub
+## Upload & Deploy di GitHub Pages
 
 1. Inisialisasi repositori dan unggah ke GitHub:
    ```bash
@@ -92,8 +96,12 @@ npm run preview
    git remote add origin https://github.com/USERNAME/REPO_NAME.git
    git push -u origin main
    ```
-2. Workflow `.github/workflows/ci.yml` akan otomatis berjalan setiap kali ada `push` atau `pull_request` ke branch `main` untuk memverifikasi TypeScript, unit test, dan build produksi.
-3. Untuk deploy statis, hubungkan repositori ini ke **Vercel**, **Netlify**, atau **GitHub Pages** dengan perintah build `npm run build` dan direktori output `dist`.
+2. **Aktifkan GitHub Pages melalui GitHub Actions (penting agar tidak layar putih):**
+   - Buka repositori Anda di GitHub → **Settings** → **Pages**.
+   - Pada bagian **Build and deployment → Source**, pilih **GitHub Actions** (jangan pilih *Deploy from a branch*, karena browser tidak bisa menjalankan file mentah `/src/main.tsx`).
+   - Buka tab **Actions** → pilih **Deploy to GitHub Pages** → tunggu hingga centang hijau (bila belum berjalan otomatis, klik **Run workflow**).
+3. Workflow `.github/workflows/ci.yml` akan otomatis memverifikasi TypeScript, unit test, dan build produksi baik dengan `package-lock.json` (`npm ci`) maupun tanpa lockfile (`npm install`).
+4. Proyek sudah dikonfigurasi dengan `base: './'` sehingga file JS, CSS, favicon, dan gambar tetap tampil normal baik di subfolder GitHub Pages (`https://USERNAME.github.io/REPO_NAME/`) maupun di **Vercel** / **Netlify** (perintah build: `npm run build`, direktori output: `dist`).
 
 ## Kontak Resmi
 

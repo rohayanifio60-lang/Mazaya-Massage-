@@ -1,12 +1,12 @@
 import { AreaItem, ArticleCategory, ArticleItem, FaqCategory, FaqItem, Language, ServiceItem } from '../types/mazaya';
 
 export const IMAGES = {
-  hero: '/src/assets/images/hero_spa_sanctuary_1798056752789.jpg',
-  bodyMassage: '/src/assets/images/service_body_massage_1798056753465.jpg',
-  totokWajah: '/src/assets/images/service_totok_wajah_1798056754227.jpg',
-  bodyScrub: '/src/assets/images/service_body_scrub_1798056755270.jpg',
-  vitalityOil: '/src/assets/images/service_vitality_oil_1798056754790.jpg',
-  wellnessCalm: '/src/assets/images/article_wellness_calm_1798056754954.jpg',
+  hero: './src/assets/images/hero_spa_sanctuary_1798056752789.jpg',
+  bodyMassage: './src/assets/images/service_body_massage_1798056753465.jpg',
+  totokWajah: './src/assets/images/service_totok_wajah_1798056754227.jpg',
+  bodyScrub: './src/assets/images/service_body_scrub_1798056755270.jpg',
+  vitalityOil: './src/assets/images/service_vitality_oil_1798056754790.jpg',
+  wellnessCalm: './src/assets/images/article_wellness_calm_1798056754954.jpg',
 };
 
 export const SERVICES: ServiceItem[] = [
